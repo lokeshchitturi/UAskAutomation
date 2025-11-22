@@ -73,6 +73,18 @@ test.describe('Validating GovGPT Chat Responses', () => {
         expect(actualResponse.length).toBeGreaterThan(0);
         console.log(`✓ Response validation passed - Length: ${actualResponse.length} characters`);
         
+        // Validate response formatting
+        const formatValidation = TestUtils.validateResponseFormatting(actualResponse);
+        if (!formatValidation.isClean) {
+          console.warn(`⚠️ Response formatting issues detected: ${formatValidation.issues.join(', ')}`);
+          await allure.attachment(`Formatting Issues - Q${questionData.id}`, formatValidation.issues.join('\n'), 'text/plain');
+        } else {
+          console.log(`✓ Response formatting validation passed - Clean format`);
+        }
+        
+        // Assert formatting is clean
+        expect(formatValidation.isClean).toBe(true);
+        
         // Attach validation results
         await allure.attachment(`AI Response Content - Q${questionData.id}`, actualResponse, 'text/plain');
         

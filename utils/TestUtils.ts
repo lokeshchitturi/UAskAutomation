@@ -141,4 +141,29 @@ export class TestUtils {
         }
     }
 
+    /**
+     * Validate response formatting to ensure it's clean and complete
+     * @param response - The response text to validate
+     * @returns Object containing validation result and issues found
+     */
+    static validateResponseFormatting(response: string): { isClean: boolean; issues: string[] } {
+        const issues: string[] = [];
+
+        // Check for empty or very short response
+        if (!response || response.trim().length < 10) {
+            issues.push('Response is too short or empty');
+        }
+
+        // Check for broken HTML tags
+        const unclosedTags = response.match(/<[^>]*$/g);
+        if (unclosedTags) {
+            issues.push('Contains unclosed HTML tags');
+        }
+
+        return {
+            isClean: issues.length === 0,
+            issues
+        };
+    }
+
 }
