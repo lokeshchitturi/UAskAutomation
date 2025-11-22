@@ -1,0 +1,24 @@
+{
+  "govgpt": {
+    "email": "farrukh.mohsin@northbaysolutions.net",
+    "password": "test"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "question": "Who is the ruler of Dubai?"
+    },
+    {
+      "id": 2,
+      "question": "What is the capital of UAE?"
+    },
+    {
+      "id": 3,
+      "question": "What are the seven emirates of UAE?"
+    },
+    {
+      "id": 4,
+      "question": "What is the official language of UAE?"
+    }
+  ]
+}
